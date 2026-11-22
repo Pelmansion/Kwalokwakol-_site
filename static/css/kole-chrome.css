@@ -281,33 +281,47 @@
 }
 .footer__newsletter {
   margin-top: var(--space-4);
+  max-width: 420px;
 }
-.footer__newsletter .newsletter {
+/* Annule l'ancien .newsletter en pilule grise */
+.footer .newsletter,
+.footer-newsletter {
+  display: block !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  max-width: none !important;
+  gap: 0 !important;
+}
+.footer-newsletter__row {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-  max-width: none;
+  align-items: stretch;
 }
-.footer__newsletter input[type="email"],
-.footer__newsletter input[type="text"] {
-  flex: 1 1 160px;
+.footer-newsletter__row input[type="email"] {
+  flex: 1 1 180px;
   min-height: 44px;
-  border-radius: var(--radius-btn);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.08);
-  color: #fff;
-  padding: 0.5rem 0.85rem;
+  border-radius: var(--radius-btn) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #fff !important;
+  padding: 0.5rem 0.85rem !important;
 }
-.footer__newsletter .btn {
+.footer-newsletter__row .btn {
   min-height: 44px;
+  flex: 0 0 auto;
 }
 .footer__consent {
   display: flex;
   gap: var(--space-2);
   align-items: flex-start;
-  margin-top: var(--space-2);
+  margin-top: var(--space-3);
   font-size: 0.8rem;
   color: rgba(255, 252, 248, 0.7);
+  line-height: 1.45;
 }
 .footer__consent input {
   margin-top: 0.2rem;
@@ -318,6 +332,7 @@
 .footer__bottom {
   margin-top: var(--space-6);
   padding-top: var(--space-4);
+  padding-right: 88px; /* laisse la place à Kwa */
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   display: flex;
   flex-wrap: wrap;
@@ -376,10 +391,10 @@
   }
 }
 
-/* WhatsApp flottant (gauche) — Kwa reste à droite */
+/* WhatsApp flottant (gauche) — Kwa reste à droite, hors contenu footer */
 .kole-wa-float {
   position: fixed;
-  left: max(14px, env(safe-area-inset-left));
+  left: max(16px, env(safe-area-inset-left));
   bottom: calc(88px + env(safe-area-inset-bottom));
   z-index: 90;
   display: inline-flex;
@@ -403,11 +418,38 @@
 }
 @media (min-width: 901px) {
   .kole-wa-float {
-    bottom: 24px;
+    bottom: 28px;
   }
-  #kwalo-chatbot {
-    bottom: 24px;
+  .kwa-bubble {
+    right: 20px !important;
+    bottom: 28px !important;
   }
+  .footer {
+    padding-bottom: 96px;
+  }
+  .footer__brand {
+    padding-bottom: 8px;
+  }
+}
+
+/* Pastille panier : jamais afficher « 0 » */
+.topbar__item .badge[hidden],
+.bottom-nav__badge[hidden],
+.js-cart-count[hidden] {
+  display: none !important;
+}
+
+/* CTA hero : largeur du contenu, pas étiré */
+.hero-slide .hero__content .btn.hero-cta,
+.hero-slide .hero__content .btn {
+  width: auto !important;
+  max-width: max-content;
+  align-self: flex-start;
+  display: inline-flex !important;
+}
+.hero-visual,
+.hero-cart-mockup {
+  display: none !important;
 }
 
 /* PWA install : au-dessus de WhatsApp, toujours à gauche */

@@ -2,7 +2,7 @@
 {% load static media_tags %}
 {% block title %}{{ magazine_name }} — Kolê Group{% endblock %}
 {% block extra_head %}
-  <link rel="stylesheet" href="{% static 'css/magazine.css' %}?v=3">
+  <link rel="stylesheet" href="{% static 'css/magazine.css' %}?v=4">
   <meta name="description" content="{{ vision|truncatechars:155 }}">
   <meta property="og:type" content="website">
   <meta property="og:title" content="{{ magazine_name }}">
@@ -73,11 +73,19 @@
 
     <section class="mag-section">
       <header class="mag-section__head"><h2>Nos contenus</h2></header>
-      <div class="mag-grid mag-grid--4">
+      <div class="mag-grid mag-grid--4 mag-contents">
         {% for c in content_types %}
           <article class="mag-icon-card">
             <div class="mag-icon-card__icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3V9z"/></svg>
+              {% if c.icon == "interview" %}
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3V9z"/></svg>
+              {% elif c.icon == "reportage" %}
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V5h12l4 4v10H4z"/><path d="M8 9h5M8 13h8M8 17h6"/></svg>
+              {% elif c.icon == "portrait" %}
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7 18c1.2-2 3-3 5-3s3.8 1 5 3"/></svg>
+              {% else %}
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v18M8 7h6a3 3 0 0 1 0 6H8"/><circle cx="18" cy="8" r="2"/></svg>
+              {% endif %}
             </div>
             <h3>{{ c.title }}</h3>
             <p>{{ c.text }}</p>
@@ -90,7 +98,10 @@
       <header class="mag-section__head"><h2>Impact attendu</h2></header>
       <ol class="mag-impact mag-impact--numbered">
         {% for point in impact_points %}
-          <li><span class="mag-impact__num">{{ forloop.counter|stringformat:"02d" }}</span><span>{{ point }}</span></li>
+          <li>
+            <span class="mag-impact__num" aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}</span>
+            <span>{{ point }}</span>
+          </li>
         {% endfor %}
       </ol>
     </section>

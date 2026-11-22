@@ -14,15 +14,16 @@
   display: flex;
   flex-wrap: nowrap;
   gap: 8px;
-  padding: 12px 0 4px;
+  padding: 14px 0 10px;
   border-bottom: 1px solid var(--line);
-  margin-bottom: clamp(20px, 3vw, 32px);
+  margin-top: 8px;
+  margin-bottom: clamp(28px, 4vw, 40px);
   overflow-x: auto;
   scrollbar-width: none;
   position: sticky;
   top: 72px;
   z-index: 40;
-  background: rgba(246, 241, 234, 0.94);
+  background: rgba(246, 241, 234, 0.96);
   backdrop-filter: blur(8px);
 }
 .mag-nav::-webkit-scrollbar { display: none; }
@@ -119,27 +120,12 @@
   background: var(--ink);
   color: #fff;
   border-radius: var(--radius-card);
-  padding: var(--space-5);
+  padding: clamp(24px, 4vw, 40px);
 }
+.mag-impact-block .mag-section__head h2,
 .mag-impact-block h2 { color: #fff; }
-.mag-impact--numbered {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: var(--space-3);
-}
-.mag-impact--numbered li {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: var(--space-3);
-  align-items: start;
-}
-.mag-impact__num {
-  font-family: var(--font-serif);
-  color: var(--accent);
-  font-size: 1.25rem;
-  font-weight: 700;
+.mag-impact-block .mag-section__head {
+  margin-bottom: 1.25rem;
 }
 .mag-subscribe-block {
   background: linear-gradient(135deg, rgba(194,65,12,0.12), rgba(232,168,56,0.1));
@@ -220,10 +206,20 @@
 .mag-grid {
   display: grid;
   gap: clamp(14px, 2vw, 22px);
+  align-items: stretch;
 }
-.mag-grid--4 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
-.mag-grid--3 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
-.mag-grid--2 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.mag-grid--4 { grid-template-columns: repeat(4, 1fr); }
+.mag-grid--3 { grid-template-columns: repeat(3, 1fr); }
+.mag-grid--2 { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 900px) {
+  .mag-grid--4 { grid-template-columns: repeat(2, 1fr); }
+  .mag-grid--3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .mag-grid--4,
+  .mag-grid--3,
+  .mag-grid--2 { grid-template-columns: 1fr; }
+}
 
 .mag-card {
   background: #fff;
@@ -280,36 +276,74 @@ a.mag-card:hover {
   padding: 22px 20px;
   border: 1px solid rgba(26, 21, 16, 0.06);
   text-align: left;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
 }
-.mag-icon-card__icon { font-size: 1.75rem; margin-bottom: 10px; }
+.mag-icon-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--primary-50, #fff7ed);
+  color: var(--primary, #c2410c);
+  margin-bottom: 12px;
+}
 .mag-icon-card h3 { margin: 0 0 8px; font-size: 1.05rem; color: var(--mag-deep); }
-.mag-icon-card p { margin: 0; font-size: 0.9rem; color: #6b6358; line-height: 1.45; }
+.mag-icon-card p { margin: 0; font-size: 0.9rem; color: #6b6358; line-height: 1.45; flex: 1; }
 
-.mag-impact {
+/* Impact : grille 3×2 équilibrée, sans cartes blanches orphelines */
+.mag-impact,
+.mag-impact--numbered {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 12px;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+  grid-template-columns: repeat(3, 1fr);
 }
-.mag-impact li {
-  background: #fff;
+.mag-impact li,
+.mag-impact--numbered li {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 14px;
-  padding: 16px 18px 16px 48px;
+  padding: 18px 18px 18px 18px;
   position: relative;
-  border: 1px solid rgba(26, 21, 16, 0.06);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  align-items: start;
   font-size: 0.92rem;
-  line-height: 1.45;
-  color: #3d362e;
+  line-height: 1.5;
+  color: rgba(255, 252, 248, 0.92);
 }
-.mag-impact li::before {
-  content: "◆";
-  position: absolute;
-  left: 18px;
-  top: 16px;
-  color: var(--mag-gold);
-  font-size: 0.85rem;
+.mag-impact li::before,
+.mag-impact--numbered li::before {
+  content: none;
+  display: none;
+}
+.mag-impact__num {
+  font-family: var(--font-serif);
+  color: var(--accent, #e8a838);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1;
+  min-width: 2ch;
+}
+@media (max-width: 900px) {
+  .mag-impact,
+  .mag-impact--numbered {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .mag-impact,
+  .mag-impact--numbered {
+    grid-template-columns: 1fr;
+  }
 }
 
 .mag-badge {

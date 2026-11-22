@@ -1,0 +1,179 @@
+/**
+ * Kolê Group — animations discrètes (150–220 ms interactions, entrées douces)
+ */
+
+@keyframes kole-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kole-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes kole-soft-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+/* Entrée au scroll */
+.kole-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s ease;
+  will-change: opacity, transform;
+}
+.kole-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.kole-reveal-delay-1 { transition-delay: 0.06s; }
+.kole-reveal-delay-2 { transition-delay: 0.12s; }
+.kole-reveal-delay-3 { transition-delay: 0.18s; }
+
+/* Hero */
+.hero-slide--active .hero__content {
+  animation: kole-fade-up 0.5s ease both;
+}
+.hero-slide--active .hero__eyebrow {
+  animation: kole-fade-in 0.4s ease both;
+}
+.hero-slide--active .btn.hero-cta {
+  animation: kole-fade-up 0.55s ease 0.08s both;
+}
+
+/* Cartes & tuiles */
+.product-card,
+.cat-tile,
+.univers-card,
+.trust-item,
+.mag-card,
+.mag-icon-card,
+.vendor-chip,
+.genre-chip {
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+.product-card:hover,
+.cat-tile:hover,
+.mag-card:hover,
+.trust-item:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+.univers-card:hover {
+  transform: translateY(-2px);
+}
+.product-card__photo {
+  transition: transform 220ms ease;
+}
+.product-card:hover .product-card__photo {
+  transform: scale(1.04);
+}
+.product-card__image {
+  overflow: hidden;
+}
+
+/* Boutons */
+.btn,
+.topbar__search-submit,
+.culture-btn {
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+.btn:hover,
+.topbar__search-submit:hover,
+.culture-btn:hover {
+  transform: translateY(-1px);
+}
+.btn:active,
+.topbar__search-submit:active {
+  transform: translateY(0);
+}
+
+/* Nav */
+.topnav__link {
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+.topnav__link:hover {
+  transform: translateY(-1px);
+}
+.topbar__item {
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+.topbar__item:hover {
+  transform: translateY(-1px);
+}
+
+/* Flottants */
+.kole-wa-float,
+.kwa-bubble {
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+.kole-wa-float {
+  animation: kole-soft-pulse 2.8s ease-in-out 1.2s 2;
+}
+.kole-wa-float:hover,
+.kwa-bubble:hover {
+  transform: translateY(-3px) scale(1.03);
+  animation: none;
+}
+
+/* Topbar compact */
+.topbar {
+  transition: box-shadow 180ms ease, background-color 180ms ease;
+}
+.logo__image {
+  transition: height 180ms ease, transform 180ms ease;
+}
+
+/* Toast / messages */
+.toast {
+  animation: kole-fade-up 0.28s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kole-reveal,
+  .kole-reveal.is-visible,
+  .hero-slide--active .hero__content,
+  .hero-slide--active .hero__eyebrow,
+  .hero-slide--active .btn.hero-cta,
+  .toast,
+  .kole-wa-float {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .product-card:hover,
+  .cat-tile:hover,
+  .mag-card:hover,
+  .btn:hover,
+  .kole-wa-float:hover,
+  .kwa-bubble:hover {
+    transform: none !important;
+  }
+  .product-card:hover .product-card__photo {
+    transform: none !important;
+  }
+}

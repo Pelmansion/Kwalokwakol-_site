@@ -50,6 +50,9 @@
 .hero-slide--active .btn.hero-cta {
   animation: kole-fade-up 0.55s ease 0.08s both;
 }
+.hero-slide--active .hero__aside-card {
+  animation: kole-fade-up 0.55s ease 0.12s both;
+}
 
 /* Cartes & tuiles */
 .product-card,
@@ -158,6 +161,7 @@
   .hero-slide--active .hero__content,
   .hero-slide--active .hero__eyebrow,
   .hero-slide--active .btn.hero-cta,
+  .hero-slide--active .hero__aside-card,
   .toast,
   .kole-wa-float {
     animation: none !important;

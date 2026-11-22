@@ -1,11 +1,29 @@
 <footer class="mag-editorial">
-  <h2 class="mag-editorial__title">Mentions éditoriales</h2>
-  <ul class="mag-editorial__list">
-    <li><strong>Éditeur :</strong> {{ editorial.publisher }}</li>
-    <li><strong>Publication :</strong> {{ editorial.magazine_name }}</li>
-    <li><strong>Directeur de publication :</strong> {{ editorial.director }}</li>
-    <li><strong>Rédacteur en chef :</strong> {{ editorial.editor_in_chief }}</li>
-    <li><strong>Contact :</strong> <a href="mailto:{{ editorial.email }}">{{ editorial.email }}</a> · {{ editorial.phone }}</li>
-  </ul>
+  <div class="mag-editorial__top">
+    <p class="mag-kicker">Colophon</p>
+    <h2 class="mag-editorial__title">Mentions éditoriales</h2>
+  </div>
+  <dl class="mag-editorial__grid">
+    <div>
+      <dt>Éditeur</dt>
+      <dd>{{ editorial.publisher }}</dd>
+    </div>
+    <div>
+      <dt>Publication</dt>
+      <dd>{{ editorial.magazine_name }}</dd>
+    </div>
+    <div>
+      <dt>Directeur de publication</dt>
+      <dd>{{ editorial.director }}</dd>
+    </div>
+    <div>
+      <dt>Rédacteur en chef</dt>
+      <dd>{{ editorial.editor_in_chief }}</dd>
+    </div>
+    <div class="mag-editorial__contact">
+      <dt>Contact</dt>
+      <dd><a href="mailto:{{ editorial.email }}">{{ editorial.email }}</a> · {{ editorial.phone }}</dd>
+    </div>
+  </dl>
   <p class="mag-editorial__legal">{{ editorial.legal_notice }}</p>
 </footer>

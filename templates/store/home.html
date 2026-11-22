@@ -9,40 +9,92 @@
     <section class="hero-section hero-section--full" aria-roledescription="carousel" aria-label="Mises en avant">
       <div class="hero__banner">
         <div class="hero-slider" id="hero-slider">
-          <div class="hero-slide hero-slide--active hero-slide--main" style="--hero-bg: url('{% if hero_background and hero_background.image %}{{ hero_background.image.url }}{% else %}{% static "images/hero-main.jpg" %}{% endif %}');">
+          <div class="hero-slide hero-slide--active hero-slide--main"{% if hero_background and hero_background.image %} style="--hero-bg: url('{{ hero_background.image.url }}');"{% endif %}>
             <div class="hero-bg-pattern" aria-hidden="true"></div>
-            <div class="hero__content">
-              <p class="hero__eyebrow">Artisans &amp; commerces de proximité</p>
-              <h1><em>Kolê</em> Group</h1>
-              <p>Vivres, artisanat, bâtiment et services — ce que votre quartier propose, au même endroit.</p>
-              <a class="btn btn--primary hero-cta" href="{% url 'store:product_list' %}">Découvrir les offres</a>
+            <div class="hero__layout">
+              <div class="hero__content">
+                <p class="hero__eyebrow">Artisans &amp; commerces de proximité</p>
+                <h1><em>Kolê</em> Group</h1>
+                <p>Vivres, artisanat, bâtiment et services — ce que votre quartier propose, au même endroit.</p>
+                <div class="hero__actions">
+                  <a class="btn btn--primary hero-cta" href="{% url 'store:product_list' %}">Découvrir les offres</a>
+                  <a class="hero__link" href="{% url 'store:vendor_list' %}">Voir les boutiques</a>
+                </div>
+              </div>
+              <aside class="hero__aside" aria-hidden="true">
+                <div class="hero__aside-card">
+                  <span class="hero__aside-label">Marketplace locale</span>
+                  <strong>Acheter · Réserver · Célébrer</strong>
+                  <ul>
+                    <li>Artisans vérifiés</li>
+                    <li>Paiement Mobile Money</li>
+                    <li>Livraison de proximité</li>
+                  </ul>
+                </div>
+              </aside>
             </div>
           </div>
 
-          <div class="hero-slide hero-slide--flash" style="--hero-bg: url('{% static "images/hero-flash.jpg" %}');" data-lazy-bg="{% static 'images/hero-flash.jpg' %}">
+          <div class="hero-slide hero-slide--flash">
             <div class="hero-bg-pattern" aria-hidden="true"></div>
-            <div class="hero__content">
-              <p class="hero__eyebrow">Offres du moment</p>
-              <h1>Ventes flash</h1>
-              <p>Réductions sur une sélection d'articles locaux — le temps presse, les stocks aussi.</p>
-              <a class="btn btn--primary hero-cta" href="#flash">Voir les ventes flash</a>
+            <div class="hero__layout">
+              <div class="hero__content">
+                <p class="hero__eyebrow">Offres du moment</p>
+                <h1>Ventes <em>flash</em></h1>
+                <p>Réductions sur une sélection d'articles locaux — le temps presse, les stocks aussi.</p>
+                <div class="hero__actions">
+                  <a class="btn btn--primary hero-cta" href="#flash">Voir les ventes flash</a>
+                  <a class="hero__link" href="{% url 'store:product_list' %}">Tout le catalogue</a>
+                </div>
+              </div>
+              <aside class="hero__aside" aria-hidden="true">
+                <div class="hero__aside-card hero__aside-card--accent">
+                  <span class="hero__aside-label">Promo</span>
+                  <strong>Offres limitées</strong>
+                  <p>Les meilleures affaires du jour, près de chez vous.</p>
+                </div>
+              </aside>
             </div>
           </div>
 
-          <div class="hero-slide hero-slide--services" style="--hero-bg: url('{% static "images/hero-services.jpg" %}');" data-lazy-bg="{% static 'images/hero-services.jpg' %}">
+          <div class="hero-slide hero-slide--services">
             <div class="hero-bg-pattern" aria-hidden="true"></div>
-            <div class="hero__content">
-              <p class="hero__eyebrow">Prestataires autour de vous</p>
-              <h1>Services artisanaux à portée de main</h1>
-              <p>Coiffure, bâtiment, couture, numérique… le bon profil, sans chercher au hasard.</p>
-              <a class="btn btn--primary hero-cta" href="{% url 'store:product_list' %}?type=service">Chercher un service</a>
+            <div class="hero__layout">
+              <div class="hero__content">
+                <p class="hero__eyebrow">Prestataires autour de vous</p>
+                <h1>Services artisanaux <em>à portée de main</em></h1>
+                <p>Coiffure, bâtiment, couture, numérique… le bon profil, sans chercher au hasard.</p>
+                <div class="hero__actions">
+                  <a class="btn btn--primary hero-cta" href="{% url 'store:product_list' %}?type=service">Chercher un service</a>
+                  <a class="hero__link" href="{% url 'store:service_provider_list' %}">Prestataires vérifiés</a>
+                </div>
+              </div>
+              <aside class="hero__aside" aria-hidden="true">
+                <div class="hero__aside-card">
+                  <span class="hero__aside-label">Services</span>
+                  <strong>Le bon profil, vite</strong>
+                  <ul>
+                    <li>Demande en ligne</li>
+                    <li>Profils contrôlés</li>
+                    <li>Suivi simple</li>
+                  </ul>
+                </div>
+              </aside>
             </div>
           </div>
         </div>
-        <div class="hero-slider__dots slide-dots" id="hero-slider-dots" role="tablist" aria-label="Diapositives">
-          <button type="button" data-index="0" class="is-active" role="tab" aria-selected="true" aria-label="Diapositive 1"></button>
-          <button type="button" data-index="1" role="tab" aria-selected="false" aria-label="Diapositive 2"></button>
-          <button type="button" data-index="2" role="tab" aria-selected="false" aria-label="Diapositive 3"></button>
+        <div class="hero-slider__controls">
+          <button type="button" class="hero-slider__nav" id="hero-prev" aria-label="Diapositive précédente">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <div class="hero-slider__dots slide-dots" id="hero-slider-dots" role="tablist" aria-label="Diapositives">
+            <button type="button" data-index="0" class="is-active" role="tab" aria-selected="true" aria-label="Diapositive 1 — Accueil"></button>
+            <button type="button" data-index="1" role="tab" aria-selected="false" aria-label="Diapositive 2 — Ventes flash"></button>
+            <button type="button" data-index="2" role="tab" aria-selected="false" aria-label="Diapositive 3 — Services"></button>
+          </div>
+          <button type="button" class="hero-slider__nav" id="hero-next" aria-label="Diapositive suivante">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
         </div>
       </div>
     </section>
@@ -210,6 +262,7 @@
     }
 
     function next() { goTo((current + 1) % slides.length); }
+    function prev() { goTo((current - 1 + slides.length) % slides.length); }
     function startAuto() {
       if (reduceMotion) return;
       stopAuto();
@@ -224,10 +277,16 @@
       dot.addEventListener("focus", stopAuto);
     });
 
-    slider.addEventListener("mouseenter", stopAuto);
-    slider.addEventListener("mouseleave", startAuto);
-    slider.addEventListener("focusin", stopAuto);
-    slider.addEventListener("focusout", startAuto);
+    var prevBtn = document.getElementById("hero-prev");
+    var nextBtn = document.getElementById("hero-next");
+    if (prevBtn) prevBtn.addEventListener("click", function () { prev(); startAuto(); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { next(); startAuto(); });
+
+    var banner = slider.closest(".hero__banner") || slider;
+    banner.addEventListener("mouseenter", stopAuto);
+    banner.addEventListener("mouseleave", startAuto);
+    banner.addEventListener("focusin", stopAuto);
+    banner.addEventListener("focusout", startAuto);
     startAuto();
   })();
 </script>

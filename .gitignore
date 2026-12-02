@@ -1,4 +1,4 @@
-# Secrets et environnement local
+﻿# Secrets et environnement local
 .env
 .env.*
 !.env.example
@@ -8,7 +8,7 @@
 venv/
 __pycache__/
 *.py[cod]
-*$py.class
+*.class
 *.so
 .Python
 *.egg-info/
@@ -30,3 +30,8 @@ kwalo/settings.py
 *.swp
 Thumbs.db
 .DS_Store
+
+# Node (Railway IaC local)
+node_modules/
+package-lock.json
+.railway/

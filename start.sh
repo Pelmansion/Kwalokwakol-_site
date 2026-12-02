@@ -13,7 +13,7 @@ fi
 
 if [ -z "${DATABASE_URL:-}" ]; then
   echo "ERREUR: DATABASE_URL est absent."
-  echo "Render → PostgreSQL → Connect → liez la base au service web."
+  echo "Liez PostgreSQL au service web (Render Connect / Railway Variables)."
   echo "Ou ajoutez DATABASE_URL manuellement dans Environment."
   exit 1
 fi
